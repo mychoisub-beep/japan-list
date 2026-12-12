@@ -1,0 +1,5 @@
+{"items":[
+{"id":"ex1","cat":"snack","name":"자가리코 샐러드맛","jp":"じゃがりこ サラダ","price":"","priceNote":"","store":"편의점, 돈키호테","option":"","verdict":"buy","memo":"예시 항목이에요. 눌러서 수정하거나 지울 수 있어요.","img":""},
+{"id":"ex2","cat":"cosme","name":"캔메이크 마시멜로 피니시 파우더","jp":"キャンメイク マシュマロフィニッシュパウダー","price":"","priceNote":"","store":"마츠모토 키요시, 로프트","option":"MO 컬러","verdict":"rec","memo":"","img":""},
+{"id":"ex3","cat":"clothes","name":"유니클로 히트텍 엑스트라 웜","jp":"ユニクロ ヒートテックエクストラウォーム","price":"","priceNote":"","store":"유니클로","option":"M 사이즈","verdict":"maybe","memo":"","img":""}
+]}

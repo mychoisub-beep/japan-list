@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopping list for Japan</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light;--bg:#f3f0eb;--card:#fff;--ink:#3a3a3a;--sub:#8a847c;--line:#e3ddd3;--tag:#efe8dd;--acc:#5f7d95;--mint:#6e9d8f;--red:#c45a4f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px 110px}
+header{padding:28px 2px 10px}
+h1{margin:0;font-size:clamp(28px,7vw,40px);line-height:1.05;letter-spacing:-.02em;font-weight:800}
+.lead{margin:6px 0 0;color:var(--sub);font-size:14px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.sum b{display:block;font-size:clamp(17px,4.6vw,22px);font-weight:800;white-space:nowrap}
+.sum span{font-size:12px;color:var(--sub)}
+.bar{height:6px;background:var(--line);border-radius:9px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--mint);transition:width .3s}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font-size:15px;min-height:40px;cursor:pointer}
+nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+nav button small{opacity:.6;margin-left:3px}
+.tools{display:flex;gap:8px;align-items:center;margin:2px 0 10px;font-size:13px;color:var(--sub);flex-wrap:wrap}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.tools input[type=checkbox]{width:18px;height:18px;accent-color:var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px;margin-bottom:12px;align-items:stretch}
+.row.nomemo{grid-template-columns:minmax(0,1fr)}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr);gap:0}.row .memo{border-top:0;border-radius:0 0 18px 18px;margin:0 10px;background:#faf8f4}}
+.card{position:relative;display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;cursor:pointer}
+.thumb{position:relative;flex:none;width:96px;height:96px;border:1px solid var(--line);border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:contain;padding:6px}
+.thumb svg{width:44px;height:44px;opacity:.35}
+.chk{position:absolute;left:6px;top:6px;width:44px;height:44px;display:grid;place-items:start;padding:6px;border:0;background:none;cursor:pointer}
+.chk span{width:24px;height:24px;border-radius:50%;border:2px solid #cfc7bb;background:#fff;display:grid;place-items:center}
+.done .chk span{background:var(--mint);border-color:var(--mint)}
+.done .chk span::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.info{flex:1;padding-right:40px}
+.name{margin:2px 0 0;font-size:17px;font-weight:800;line-height:1.3}
+.jp{margin:4px 0 8px;font-size:13px;color:var(--sub);line-height:1.35}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tags span{background:var(--tag);border-radius:6px;padding:2px 8px;font-size:13px;font-weight:600;color:#5b544b}
+.tags .p{font-variant-numeric:tabular-nums}
+.tags .o{background:#e4ecf1;color:#46607a}
+.stamp{position:absolute;right:12px;top:12px;width:36px;height:36px;border:1.5px solid var(--line);border-radius:9px;display:grid;place-items:center;background:#fff}
+.stamp svg{width:24px;height:24px}
+.done .card{background:#f7f5f1}
+.done .name{text-decoration:line-through;text-decoration-color:#b9b1a5;color:#8d877e}
+.done .thumb img{opacity:.55}
+.memo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-size:14.5px;line-height:1.65;white-space:pre-wrap;display:flex;align-items:center}
+.empty{text-align:center;color:var(--sub);padding:50px 10px;font-size:15px}
+.cathead{margin:18px 2px 8px;font-size:14px;font-weight:700;color:var(--sub)}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:9;height:56px;padding:0 22px;border-radius:99px;border:0;background:var(--ink);color:#fff;font-size:16px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer}
+.note{font-size:12px;color:var(--sub);margin:28px 2px 0;line-height:1.6}
+.note button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;margin:6px 6px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Shopping list for Japan</h1>
+<p class="lead" id="lead">체크하면 쓴 금액이 자동으로 더해져요</p>
+<div class="sum">
+<div><span>산 것</span><b id="sCnt">0 / 0</b></div>
+<div><span>쓴 금액</span><b id="sYen">¥0</b></div>
+<div><span>원화 환산</span><b id="sWon">₩0</b></div>
+</div>
+<div class="bar"><i id="sBar"></i></div>
+</header>
+
+<nav id="tabs"></nav>
+<div class="tools">
+<label><input type="checkbox" id="hideDone"> 산 것 숨기기</label>
+<label><input type="checkbox" id="hidePass"> ✕ 판정 숨기기</label>
+</div>
+<main id="list"></main>
+
+<p class="note">목록과 체크는 이 기기(브라우저)에 저장돼요. Claude가 이미지·정보를 채운 항목은 자동으로 들어와요.<br>
+<button id="btnRate">환율 바꾸기</button><button id="btnExport">내 변경사항 복사 (Claude에게 붙여넣기)</button><button id="btnReset">체크 모두 해제</button></p>
+</div>
+<button class="fab" id="fab">+ 추가</button>
+
+<style>
+dialog{border:0;padding:0;width:min(560px,100%);max-height:92vh;border-radius:20px 20px 0 0;margin:auto auto 0;background:var(--card);color:var(--ink)}
+@media(min-width:641px){dialog{border-radius:20px;margin:auto}}
+dialog::backdrop{background:rgba(30,28,25,.45)}
+.sheet{padding:18px 18px calc(18px + env(safe-area-inset-bottom));overflow-y:auto;max-height:92vh}
+.sheet h2{margin:0 0 14px;font-size:20px}
+.f{display:grid;gap:4px;margin-bottom:12px}
+.f>span{font-size:13px;color:var(--sub);font-weight:600}
+.f input,.f select,.f textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;background:#fff}
+.f textarea{min-height:76px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:64px;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;display:flex;gap:4px;align-items:center;justify-content:center;font-size:13px}
+.seg button svg{width:20px;height:20px}
+.seg button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#f6f3ee}
+.pic{display:flex;gap:10px;align-items:center}
+.pic .thumb{width:72px;height:72px}
+.pic label{flex:1;border:1px dashed #cfc7bb;border-radius:10px;padding:12px;text-align:center;font-size:14px;cursor:pointer;color:var(--sub)}
+.acts{display:flex;gap:8px;margin-top:6px}
+.acts button{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer}
+.acts .pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.acts .del{flex:none;padding:0 14px;color:var(--red)}
+.hint{font-size:12px;color:var(--sub);margin:-6px 0 12px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+</style>
+<dialog id="dlg"><form class="sheet" id="form" method="dialog">
+<h2 id="dlgT">항목 추가</h2>
+<div class="f"><span>카테고리</span><div class="seg" id="fCat"></div></div>
+<div class="f"><span>이름 (한국어)</span><input id="fName" required placeholder="예) 캔메이크 마시멜로 피니시 파우더"></div>
+<div class="f"><span>일본어 이름 (선택)</span><input id="fJp" placeholder="예) キャンメイク マシュマロフィニッシュパウダー"></div>
+<div class="two">
+<div class="f"><span>판매가 (엔)</span><input id="fPrice" inputmode="numeric" placeholder="1034"></div>
+<div class="f"><span>가격 메모</span><input id="fPnote" placeholder="예) 10매, ~900엔대"></div>
+</div>
+<div class="f"><span>구매처</span><input id="fStore" placeholder="예) 마츠모토 키요시, 돈키호테"></div>
+<div class="f"><span>옵션</span><input id="fOpt" placeholder="예) 9호, MO 컬러, M 사이즈"></div>
+<div class="f"><span>판정</span><div class="seg" id="fVer"></div></div>
+<div class="f"><span>메모</span><textarea id="fMemo" placeholder="왜 사는지, 누구 선물인지 등"></textarea></div>
+<div class="f"><span>이미지</span>
+<div class="pic"><div class="thumb" id="fThumb"></div><label>사진 올리기<input type="file" id="fFile" accept="image/*" hidden></label></div></div>
+<div class="f"><input id="fImg" placeholder="또는 이미지 주소(https://…) 붙여넣기"></div>
+<p class="hint">이미지가 없으면 Claude에게 "이미지 채워줘"라고 하면 찾아서 넣어드려요.</p>
+<div class="acts"><button type="button" class="del" id="fDel">삭제</button><button type="button" id="fCancel">취소</button><button type="submit" class="pri">저장</button></div>
+</form></dialog>
+<div id="toast"></div>
+
+<script>
+{
+const CATS=[["snack","간식"],["cosme","코스메"],["clothes","의류"],["etc","기타"]];
+const ICON={
+snack:'<svg viewBox="0 0 24 24" fill="none" stroke="#5b544b" stroke-width="1.6"><path d="M6 8h12l-1.2 11.5a1.5 1.5 0 0 1-1.5 1.3H8.7a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M8 8l1-4h6l1 4"/></svg>',
+cosme:'<svg viewBox="0 0 24 24" fill="none" stroke="#5b544b" stroke-width="1.6"><rect x="8" y="10" width="8" height="11" rx="1.5"/><path d="M9.5 10V6.5L14.5 4v6"/></svg>',
+clothes:'<svg viewBox="0 0 24 24" fill="none" stroke="#5b544b" stroke-width="1.6"><path d="M9 3.5 4 6l1.8 4.5L8 9.6V20.5h8V9.6l2.2.9L20 6l-5-2.5a3 3 0 0 1-6 0z"/></svg>',
+etc:'<svg viewBox="0 0 24 24" fill="none" stroke="#5b544b" stroke-width="1.6"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/><path d="M4 8.5 12 13l8-4.5M12 13v7"/></svg>'};
+const VER=[["buy","살 것",'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="#c45a4f" stroke-width="3.2"/></svg>'],
+["rec","추천",'<svg viewBox="0 0 24 24" fill="none" stroke="#d98ca0" stroke-width="1.5"><g transform="translate(12 12)">'+[0,72,144,216,288].map(a=>'<ellipse rx="3.2" ry="5" transform="rotate('+a+') translate(0 -5.2)"/>').join('')+'<circle r="1.6"/></g></svg>'],
+["maybe","고민",'<svg viewBox="0 0 24 24"><path d="M12 4 21 19.5H3z" fill="#d9654f"/></svg>'],
+["pass","패스",'<svg viewBox="0 0 24 24" stroke="#c45a4f" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>']];
+const verOf=k=>VER.find(v=>v[0]===k);
+const KEY="jpshop-v1";
+let base=[],st={added:[],edits:{},deleted:[],checked:{},rate:850,cat:"all"};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){toast("저장 공간이 부족해요 (사진이 너무 많을 수 있어요)")}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const items=()=>[...base,...st.added].filter(i=>!st.deleted.includes(i.id)).map(i=>Object.assign({},i,st.edits[i.id]||{}));
+const yen=n=>"¥"+Math.round(n).toLocaleString("ko-KR");
+const imgOk=u=>/^(https:\/\/|data:image\/)/.test(u||"");
+
+function card(i){
+  const v=verOf(i.verdict),done=!!st.checked[i.id];
+  const price=i.price?Number(i.price).toLocaleString("ko-KR")+"엔"+(i.priceNote?" ("+i.priceNote+")":""):(i.priceNote||"");
+  const tags=[price&&'<span class="p">'+esc(price)+'</span>',i.store&&'<span>'+esc(i.store)+'</span>',i.option&&'<span class="o">'+esc(i.option)+'</span>'].filter(Boolean).join("");
+  return '<div class="row'+(i.memo?'':' nomemo')+(done?' done':'')+'" data-id="'+esc(i.id)+'"><div class="card" data-act="edit">'+
+  '<div class="thumb">'+(imgOk(i.img)?'<img src="'+esc(i.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':ICON[i.cat]||ICON.etc)+'</div>'+
+  '<button class="chk" data-act="chk" aria-label="구매 체크"><span></span></button>'+
+  '<div class="info"><p class="name">'+esc(i.name)+'</p>'+(i.jp?'<p class="jp">'+esc(i.jp)+'</p>':'<p class="jp"></p>')+'<div class="tags">'+tags+'</div></div>'+
+  (v?'<div class="stamp" title="'+v[1]+'">'+v[2]+'</div>':'')+'</div>'+
+  (i.memo?'<div class="memo">'+esc(i.memo)+'</div>':'')+'</div>';
+}
+function render(){
+  const all=items();
+  $("tabs").innerHTML=[["all","전체"],...CATS].map(([k,l])=>'<button data-cat="'+k+'" class="'+(st.cat===k?'on':'')+'">'+l+'<small>'+(k==="all"?all.length:all.filter(i=>i.cat===k).length)+'</small></button>').join("");
+  let list=all;
+  if($("hideDone").checked)list=list.filter(i=>!st.checked[i.id]);
+  if($("hidePass").checked)list=list.filter(i=>i.verdict!=="pass");
+  let html="";
+  if(st.cat==="all"){CATS.forEach(([k,l])=>{const g=list.filter(i=>(i.cat||"etc")===k);if(g.length)html+='<p class="cathead">'+l+'</p>'+g.map(card).join("")})}
+  else html=list.filter(i=>i.cat===st.cat).map(card).join("");
+  $("list").innerHTML=html||'<p class="empty">아직 항목이 없어요. 오른쪽 아래 + 추가를 눌러 보세요.</p>';
+  const bought=all.filter(i=>st.checked[i.id]),sum=bought.reduce((a,i)=>a+(Number(i.price)||0),0);
+  $("sCnt").textContent=bought.length+" / "+all.length;
+  $("sYen").textContent=yen(sum);
+  $("sWon").textContent="₩"+Math.round(sum*st.rate/100).toLocaleString("ko-KR");
+  $("btnRate").textContent="환율 바꾸기 (지금 100엔="+st.rate+"원)";
+  $("sBar").style.width=(all.length?bought.length/all.length*100:0)+"%";
+}
+let toastT;function toast(m){const t=$("toast");t.textContent=m;t.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>t.style.opacity=0,1800)}
+
+/* form */
+let cur=null,fCat="snack",fVer="",fImgData="";
+function seg(el,arr,val,set){el.innerHTML=arr.map(a=>'<button type="button" data-v="'+a[0]+'" class="'+(a[0]===val?'on':'')+'">'+(a[2]||"")+a[1]+'</button>').join("");el.onclick=e=>{const b=e.target.closest("button");if(!b)return;set(b.dataset.v===val&&el.id==="fVer"?"":b.dataset.v);val=b.dataset.v===val&&el.id==="fVer"?"":b.dataset.v;el.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.v===val))}}
+function thumbPrev(){const u=fImgData||$("fImg").value.trim();$("fThumb").innerHTML=imgOk(u)?'<img src="'+esc(u)+'" alt="" referrerpolicy="no-referrer">':ICON[fCat]}
+function openForm(id){
+  cur=id?items().find(i=>i.id===id):null;
+  const i=cur||{cat:st.cat!=="all"?st.cat:"snack"};
+  $("dlgT").textContent=cur?"항목 수정":"항목 추가";
+  fCat=i.cat||"snack";fVer=i.verdict||"";fImgData=(i.img||"").startsWith("data:")?i.img:"";
+  seg($("fCat"),CATS,fCat,v=>{fCat=v;thumbPrev()});
+  seg($("fVer"),VER.map(v=>[v[0],v[1],v[2]]),fVer,v=>fVer=v);
+  $("fName").value=i.name||"";$("fJp").value=i.jp||"";$("fPrice").value=i.price||"";$("fPnote").value=i.priceNote||"";
+  $("fStore").value=i.store||"";$("fOpt").value=i.option||"";$("fMemo").value=i.memo||"";$("fImg").value=fImgData?"":(i.img||"");
+  $("fDel").style.display=cur?"":"none";thumbPrev();$("dlg").showModal();
+}
+$("fImg").oninput=()=>{fImgData="";thumbPrev()};
+$("fFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const s=Math.min(1,360/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);fImgData=c.toDataURL("image/jpeg",.8);$("fImg").value="";thumbPrev();URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f)};
+$("form").onsubmit=e=>{
+  e.preventDefault();const name=$("fName").value.trim();if(!name){$("fName").focus();return}
+  const d={cat:fCat,name,jp:$("fJp").value.trim(),price:Number(String($("fPrice").value).replace(/[^\d.]/g,""))||"",priceNote:$("fPnote").value.trim(),store:$("fStore").value.trim(),option:$("fOpt").value.trim(),verdict:fVer,memo:$("fMemo").value.trim(),img:fImgData||$("fImg").value.trim()};
+  if(cur){const a=st.added.find(x=>x.id===cur.id);if(a)Object.assign(a,d);else st.edits[cur.id]=d}
+  else st.added.push(Object.assign({id:"u"+Date.now().toString(36)},d));
+  save();render();$("dlg").close();toast(cur?"수정했어요":"추가했어요");
+};
+$("fCancel").onclick=()=>$("dlg").close();
+$("fDel").onclick=()=>{if(!cur)return;const b=$("fDel");if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="정말 삭제?";setTimeout(()=>{b.dataset.sure="";b.textContent="삭제"},2500);return}
+  st.added=st.added.filter(x=>x.id!==cur.id);if(base.some(x=>x.id===cur.id))st.deleted.push(cur.id);delete st.checked[cur.id];save();render();$("dlg").close();b.dataset.sure="";b.textContent="삭제";toast("삭제했어요")};
+
+/* events */
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.cat=b.dataset.cat;save();render();window.scrollTo({top:Math.min(window.scrollY,$("tabs").offsetTop),behavior:"smooth"})};
+$("list").onclick=e=>{const row=e.target.closest(".row");if(!row)return;const id=row.dataset.id;
+  if(e.target.closest('[data-act="chk"]')){st.checked[id]=!st.checked[id];if(!st.checked[id])delete st.checked[id];save();render();return}
+  if(e.target.closest('[data-act="edit"]'))openForm(id)};
+$("fab").onclick=()=>openForm(null);
+["hideDone","hidePass"].forEach(k=>$(k).onchange=render);
+$("btnRate").onclick=()=>{const b=$("btnRate");if(b.querySelector("input"))return;b.innerHTML='100엔 = <input inputmode="numeric" style="width:64px;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:16px" value="'+st.rate+'"> 원 <u>확인</u>';const inp=b.querySelector("input");inp.focus();inp.select();
+  const done=()=>{const v=Number(inp.value);if(v>0)st.rate=v;save();render()};b.querySelector("u").onclick=ev=>{ev.stopPropagation();done()};inp.onkeydown=ev=>{if(ev.key==="Enter")done()}};
+$("btnExport").onclick=async()=>{const out={added:st.added.map(a=>Object.assign({},a,{img:(a.img||"").startsWith("data:")?"(사진)":a.img})),edits:st.edits,deleted:st.deleted};
+  try{await navigator.clipboard.writeText(JSON.stringify(out));toast("복사했어요. Claude 대화창에 붙여넣어 주세요")}catch(e){toast("복사가 안 됐어요")}};
+$("btnReset").onclick=()=>{const b=$("btnReset");if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="한 번 더 누르면 해제";setTimeout(()=>{b.dataset.sure="";b.textContent="체크 모두 해제"},2500);return}st.checked={};save();render();b.dataset.sure="";b.textContent="체크 모두 해제"};
+
+render();
+fetch("data.json?"+Date.now()).then(r=>r.json()).then(d=>{base=Array.isArray(d)?d:(d.items||[]);render()}).catch(()=>{});
+}
+</script>
+</body>
+</html>
