@@ -103,6 +103,32 @@
 "verdict": "maybe",
 "img": "https://tshop.r10s.jp/jetdrug/cabinet/p02-03/4987107631961-01.jpg?fitin=400:400",
 "memo": ""
+},
+{
+"id": "n8",
+"cat": "food",
+"name": "중화방 마라탕 컵라면",
+"jp": "中華房 麻辣湯",
+"price": "",
+"priceNote": "",
+"store": "세븐일레븐",
+"option": "",
+"verdict": "maybe",
+"memo": "",
+"img": "https://tshop.r10s.jp/cheeky/cabinet/23501-23750/u523721.jpg?fitin=400:400"
+},
+{
+"id": "n9",
+"cat": "food",
+"name": "홋카이도 유키지루시 버터",
+"jp": "雪印北海道バター",
+"price": "",
+"priceNote": "",
+"store": "마트, 편의점",
+"option": "",
+"verdict": "maybe",
+"memo": "",
+"img": "https://tshop.r10s.jp/hemukichi/cabinet/14049356/b004chpnvi_main.jpg?fitin=400:400"
 }
 ]
 }
