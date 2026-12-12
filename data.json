@@ -1,5 +1,134 @@
-{"items":[
-{"id":"ex1","cat":"snack","name":"자가리코 샐러드맛","jp":"じゃがりこ サラダ","price":"","priceNote":"","store":"편의점, 돈키호테","option":"","verdict":"buy","memo":"예시 항목이에요. 눌러서 수정하거나 지울 수 있어요.","img":"https://tshop.r10s.jp/rakuten24/cabinet/454/525454.jpg?fitin=400:400"},
-{"id":"ex2","cat":"cosme","name":"캔메이크 마시멜로 피니시 파우더","jp":"キャンメイク マシュマロフィニッシュパウダー","price":1804,"priceNote":"라쿠텐 기준","store":"마츠모토 키요시, 로프트","option":"ML 컬러","verdict":"rec","memo":"","img":"https://tshop.r10s.jp/rakuten24/cabinet/661/4901008308661.jpg?fitin=400:400"},
-{"id":"ex3","cat":"clothes","name":"유니클로 극난 히트텍 캐시미어 블렌드 크루넥T","jp":"極暖ヒートテックカシミヤブレンドクルーネックT","price":1990,"priceNote":"12/17까지 한정가","store":"유니클로","option":"M 사이즈","verdict":"maybe","memo":"","img":"https://image.uniqlo.com/UQ/ST3/jp/imagesgoods/469765/item/jpgoods_57_469765_3x4.jpg?width=400"}
-]}
+{
+"items": [
+{
+"id": "ex1",
+"cat": "snack",
+"name": "자가리코 샐러드맛",
+"jp": "じゃがりこ サラダ",
+"price": "",
+"priceNote": "",
+"store": "편의점, 돈키호테",
+"option": "",
+"verdict": "buy",
+"memo": "예시 항목이에요. 눌러서 수정하거나 지울 수 있어요.",
+"img": "https://tshop.r10s.jp/rakuten24/cabinet/454/525454.jpg?fitin=400:400"
+},
+{
+"id": "ex2",
+"cat": "cosme",
+"name": "캔메이크 마시멜로 피니시 파우더",
+"jp": "キャンメイク マシュマロフィニッシュパウダー",
+"price": 1804,
+"priceNote": "라쿠텐 기준",
+"store": "마츠모토 키요시, 로프트",
+"option": "ML 컬러",
+"verdict": "buy",
+"memo": "",
+"img": "https://tshop.r10s.jp/rakuten24/cabinet/661/4901008308661.jpg?fitin=400:400"
+},
+{
+"id": "ex3",
+"cat": "clothes",
+"name": "유니클로 극난 히트텍 캐시미어 블렌드 크루넥T",
+"jp": "極暖ヒートテックカシミヤブレンドクルーネックT",
+"price": 1990,
+"priceNote": "12/17까지 한정가",
+"store": "유니클로",
+"option": "M 사이즈",
+"verdict": "maybe",
+"memo": "",
+"img": "https://image.uniqlo.com/UQ/ST3/jp/imagesgoods/469765/item/jpgoods_57_469765_3x4.jpg?width=400"
+},
+{
+"id": "n1",
+"cat": "cosme",
+"name": "비오레 딥클레이 세안제",
+"jp": "ビオレ おうちdeエステ ディープクレイ洗顔",
+"price": 1380,
+"priceNote": "라쿠텐 기준",
+"store": "드럭스토어",
+"option": "180g",
+"verdict": "buy",
+"img": "https://tshop.r10s.jp/drugpure/cabinet/kihon70/4901301464057.jpg?fitin=400:400",
+"memo": ""
+},
+{
+"id": "n2",
+"cat": "etc",
+"name": "로토 V 프리미엄 콘택트",
+"jp": "Vロートコンタクトプレミアム",
+"price": 1346,
+"priceNote": "라쿠텐 기준",
+"store": "드럭스토어",
+"option": "15mL",
+"verdict": "buy",
+"img": "https://tshop.r10s.jp/jetdrug/cabinet/p02/4987241174508-01.jpg?fitin=400:400",
+"memo": ""
+},
+{
+"id": "n3",
+"cat": "cosme",
+"name": "엘릭시르 마스크급 고보습 화장수",
+"jp": "エリクシール リフトモイスト ローション マスク級高保湿",
+"price": 3630,
+"priceNote": "라쿠텐 기준",
+"store": "드럭스토어, 백화점",
+"option": "170mL",
+"verdict": "maybe",
+"img": "https://tshop.r10s.jp/rakuten24/cabinet/892/4909978281892.jpg?fitin=400:400",
+"memo": ""
+},
+{
+"id": "n4",
+"cat": "etc",
+"name": "이노치노하하 화이트",
+"jp": "命の母ホワイト",
+"price": 2780,
+"priceNote": "라쿠텐 기준",
+"store": "드럭스토어",
+"option": "180정",
+"verdict": "maybe",
+"img": "https://tshop.r10s.jp/doremi/cabinet/new3/4987072073971.jpg?fitin=400:400",
+"memo": ""
+},
+{
+"id": "n5",
+"cat": "snack",
+"name": "쵸콧토 야키이모",
+"jp": "",
+"price": "",
+"priceNote": "",
+"store": "",
+"option": "",
+"verdict": "maybe",
+"img": "",
+"memo": ""
+},
+{
+"id": "n6",
+"cat": "etc",
+"name": "트란시노 화이트C 프리미엄",
+"jp": "トランシーノ ホワイトCプレミアム",
+"price": 1989,
+"priceNote": "라쿠텐 기준",
+"store": "드럭스토어",
+"option": "90정",
+"verdict": "maybe",
+"img": "https://tshop.r10s.jp/jetdrug/cabinet/p02-03/4987107631961-01.jpg?fitin=400:400",
+"memo": ""
+},
+{
+"id": "n7",
+"cat": "snack",
+"name": "합스부르크 파이엘헨 테베카라이",
+"jp": "ハプスブルク・ファイルヒェンのテーベッカライ",
+"price": "",
+"priceNote": "",
+"store": "",
+"option": "",
+"verdict": "maybe",
+"img": "",
+"memo": ""
+}
+]
+}

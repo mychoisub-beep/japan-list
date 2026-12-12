@@ -139,11 +139,10 @@ snack:'<svg viewBox="0 0 24 24" fill="none" stroke="#5b544b" stroke-width="1.6">
 cosme:'<svg viewBox="0 0 24 24" fill="none" stroke="#5b544b" stroke-width="1.6"><rect x="8" y="10" width="8" height="11" rx="1.5"/><path d="M9.5 10V6.5L14.5 4v6"/></svg>',
 clothes:'<svg viewBox="0 0 24 24" fill="none" stroke="#5b544b" stroke-width="1.6"><path d="M9 3.5 4 6l1.8 4.5L8 9.6V20.5h8V9.6l2.2.9L20 6l-5-2.5a3 3 0 0 1-6 0z"/></svg>',
 etc:'<svg viewBox="0 0 24 24" fill="none" stroke="#5b544b" stroke-width="1.6"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/><path d="M4 8.5 12 13l8-4.5M12 13v7"/></svg>'};
-const VER=[["buy","살 것",'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="#c45a4f" stroke-width="3.2"/></svg>'],
-["rec","추천",'<svg viewBox="0 0 24 24" fill="none" stroke="#d98ca0" stroke-width="1.5"><g transform="translate(12 12)">'+[0,72,144,216,288].map(a=>'<ellipse rx="3.2" ry="5" transform="rotate('+a+') translate(0 -5.2)"/>').join('')+'<circle r="1.6"/></g></svg>'],
+const VER=[["buy","살 것",'<svg viewBox="0 0 24 24" fill="none" stroke="#d98ca0" stroke-width="1.5"><g transform="translate(12 12)">'+[0,72,144,216,288].map(a=>'<ellipse rx="3.2" ry="5" transform="rotate('+a+') translate(0 -5.2)"/>').join('')+'<circle r="1.6"/></g></svg>'],
 ["maybe","고민",'<svg viewBox="0 0 24 24"><path d="M12 4 21 19.5H3z" fill="#d9654f"/></svg>'],
 ["pass","패스",'<svg viewBox="0 0 24 24" stroke="#c45a4f" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>']];
-const verOf=k=>VER.find(v=>v[0]===k);
+const verOf=k=>VER.find(v=>v[0]===(k==="rec"?"buy":k));
 const KEY="jpshop-v1";
 let base=[],st={added:[],edits:{},deleted:[],checked:{},rate:850,cat:"all"};
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
@@ -192,7 +191,7 @@ function openForm(id){
   cur=id?items().find(i=>i.id===id):null;
   const i=cur||{cat:st.cat!=="all"?st.cat:"snack"};
   $("dlgT").textContent=cur?"항목 수정":"항목 추가";
-  fCat=i.cat||"snack";fVer=i.verdict||"";fImgData=(i.img||"").startsWith("data:")?i.img:"";
+  fCat=i.cat||"snack";fVer=i.verdict==="rec"?"buy":(i.verdict||"");fImgData=(i.img||"").startsWith("data:")?i.img:"";
   seg($("fCat"),CATS,fCat,v=>{fCat=v;thumbPrev()});
   seg($("fVer"),VER.map(v=>[v[0],v[1],v[2]]),fVer,v=>fVer=v);
   $("fName").value=i.name||"";$("fJp").value=i.jp||"";$("fPrice").value=i.price||"";$("fPnote").value=i.priceNote||"";
