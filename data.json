@@ -54,7 +54,7 @@
 },
 {
 "id": "n2",
-"cat": "etc",
+"cat": "health",
 "name": "로토 V 프리미엄 콘택트",
 "jp": "Vロートコンタクトプレミアム",
 "price": 1346,
@@ -80,7 +80,7 @@
 },
 {
 "id": "n4",
-"cat": "etc",
+"cat": "health",
 "name": "이노치노하하 화이트",
 "jp": "命の母ホワイト",
 "price": 2780,
@@ -92,21 +92,8 @@
 "memo": ""
 },
 {
-"id": "n5",
-"cat": "snack",
-"name": "쵸콧토 야키이모",
-"jp": "",
-"price": "",
-"priceNote": "",
-"store": "",
-"option": "",
-"verdict": "maybe",
-"img": "",
-"memo": ""
-},
-{
 "id": "n6",
-"cat": "etc",
+"cat": "health",
 "name": "트란시노 화이트C 프리미엄",
 "jp": "トランシーノ ホワイトCプレミアム",
 "price": 1989,
@@ -115,19 +102,6 @@
 "option": "90정",
 "verdict": "maybe",
 "img": "https://tshop.r10s.jp/jetdrug/cabinet/p02-03/4987107631961-01.jpg?fitin=400:400",
-"memo": ""
-},
-{
-"id": "n7",
-"cat": "snack",
-"name": "합스부르크 파이엘헨 테베카라이",
-"jp": "ハプスブルク・ファイルヒェンのテーベッカライ",
-"price": "",
-"priceNote": "",
-"store": "",
-"option": "",
-"verdict": "maybe",
-"img": "",
 "memo": ""
 }
 ]
